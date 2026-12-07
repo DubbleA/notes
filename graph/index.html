@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph</title>
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="module" src="../static/book.js"></script>
+</head>
+<body class="graph">
+<nav class="site"><a href="../">Contents</a><a href="../graph/">Graph</a></nav>
+<main>
+<header class="chapter"><div class="eyebrow">Graph</div><h1>Graph</h1><p class="subtitle">0 nodes · 0 to write · foundations at the top, problems at the bottom</p></header><p class="muted">No nodes yet. Add <code>nodes/&lt;name&gt;/index.md</code> with <code>kind</code> and <code>requires</code>.</p>
+</main>
+
+<script>
+(() => { let v; const id = setInterval(async () => {   // live reload while the dev server runs
+  try { const r = await fetch('../__build', {cache: 'no-store'});
+        if (!r.ok) return clearInterval(id);           // a static copy (deploy.py) has no __build
+        const t = await r.text();
+        if (v && t !== v) location.reload(); v = t; } catch {} }, 700); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contents</title>
+<link rel="stylesheet" href="./static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="module" src="./static/book.js"></script>
+</head>
+<body class="home">
+<nav class="site"><a href="./">Contents</a><a href="./graph/">Graph</a></nav>
+<main>
+<header class="chapter home">
+<figure class="epigraph"><blockquote>If you know the way broadly, you will see it in all things.</blockquote>
+<figcaption>Miyamoto Musashi</figcaption></figure>
+<p class="subtitle">A Yams-friendly textbook. Notes that work up from very simple primitives into a
+knowledge graph.</p>
+</header><h2 class="toc-head">Chapters</h2><ol class="toc"><li><a href="00-linear-algebra/"><span class="toc-num">00</span><span class="toc-title">00-linear-algebra</span><span class="toc-sub"></span></a></li></ol>
+</main>
+
+<script>
+(() => { let v; const id = setInterval(async () => {   // live reload while the dev server runs
+  try { const r = await fetch('./__build', {cache: 'no-store'});
+        if (!r.ok) return clearInterval(id);           // a static copy (deploy.py) has no __build
+        const t = await r.text();
+        if (v && t !== v) location.reload(); v = t; } catch {} }, 700); })();
+</script>
+</body>
+</html>

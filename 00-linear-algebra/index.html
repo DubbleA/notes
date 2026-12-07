@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00-linear-algebra</title>
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="module" src="../static/book.js"></script>
+</head>
+<body class="chapter">
+<nav class="site"><a href="../">Contents</a><a href="../graph/">Graph</a></nav>
+<main>
+<header class="chapter"><div class="eyebrow">Chapter 0</div><h1>00-linear-algebra</h1><p class="links">References: <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab">3Blue1Brown, Essence of Linear Algebra</a></p></header><article class="prose"><figure class="anim still"><img src="../anim/8988d618f44b9182.png" alt="Vectors2D" loading="lazy"></figure>
+<h2 id="adding-vectors"><a class="header-anchor" href="#adding-vectors">#</a> Adding vectors</h2>
+<p>What does it mean to add two vectors? On a number line, <span class="math inline">2 + 5</span> is the total distance you travel, which is <span class="math inline">7</span>.</p>
+<figure class="anim still"><img src="../anim/51a1aa4e4d60d430.png" alt="NumberLineSum" loading="lazy"></figure>
+<p>In 2D, we move <span class="math inline">\vec{w}</span> so that its tail starts at the tip of <span class="math inline">\vec{v}</span>. Then we draw a new
+vector from the start of <span class="math inline">\vec{v}</span> to the new tip of <span class="math inline">\vec{w}</span>. This new vector is <span class="math inline">\vec{v} + \vec{w}</span>.</p>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · v and w" data-tag=""><figure class="anim still"><img src="../anim/419be7a534daffbd.png" alt="v and w"></figure></div><div class="step" data-label="02 · move w to the tip of v" data-tag="" hidden><figure class="anim still"><img src="../anim/bb7ab3acc3cfae15.png" alt="move w to the tip of v"><video class="fwd" src="../anim/4cf7295f33685c35-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/4cf7295f33685c35-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · draw v + w" data-tag="" hidden><figure class="anim still"><img src="../anim/4b7f2b0e180ab196.png" alt="draw v + w"><video class="fwd" src="../anim/4cf7295f33685c35-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/4cf7295f33685c35-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<p><strong>Each vector is a movement or a sum within a given space.</strong></p>
+<p>We can also see <span class="math inline">\vec{v} + \vec{w}</span> as four moves: right <span class="math inline">1</span>, up <span class="math inline">2</span>, right <span class="math inline">2</span> and down <span class="math inline">1</span>. If we
+do all the horizontal moves first and then all the vertical moves, we end at the same point. So we
+can add the <span class="math inline">x</span> parts and the <span class="math inline">y</span> parts separately.</p>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · right 1" data-tag=""><figure class="anim still"><img src="../anim/e5d6ec08994c74a4.png" alt="right 1"></figure></div><div class="step" data-label="02 · up 2" data-tag="" hidden><figure class="anim still"><img src="../anim/ef14cc89d3ed6a73.png" alt="up 2"><video class="fwd" src="../anim/336ec95ccc2ab654-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/336ec95ccc2ab654-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · right 2" data-tag="" hidden><figure class="anim still"><img src="../anim/e93980d9bdc64223.png" alt="right 2"><video class="fwd" src="../anim/336ec95ccc2ab654-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/336ec95ccc2ab654-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="04 · down 1" data-tag="" hidden><figure class="anim still"><img src="../anim/ea60828c86f23f9b.png" alt="down 1"><video class="fwd" src="../anim/336ec95ccc2ab654-3.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/336ec95ccc2ab654-3-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="05 · horizontal moves first, then vertical moves" data-tag="" hidden><figure class="anim still"><img src="../anim/c18bb2cd08ce831c.png" alt="horizontal moves first, then vertical moves"><video class="fwd" src="../anim/336ec95ccc2ab654-4.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/336ec95ccc2ab654-4-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<div class="math block">
+\begin{bmatrix} x_1 \\ y_1 \end{bmatrix} + \begin{bmatrix} x_2 \\ y_2 \end{bmatrix}
+= \begin{bmatrix} x_1 + x_2 \\ y_1 + y_2 \end{bmatrix}
+</div>
+<h2 id="scaling"><a class="header-anchor" href="#scaling">#</a> Scaling</h2>
+<p>Multiplying a vector by a number stretches it, squishes it, or flips its direction. We call this
+number a scalar. Multiplying by <span class="math inline">-1</span> flips the vector.</p>
+<div class="math block">
+2 \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2x \\ 2y \end{bmatrix}
+</div>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · v" data-tag=""><figure class="anim still"><img src="../anim/2d2f225b36ddb4ac.png" alt="v"></figure></div><div class="step" data-label="02 · 2v stretches v" data-tag="" hidden><figure class="anim still"><img src="../anim/ddcd474050859cf7.png" alt="2v stretches v"><video class="fwd" src="../anim/94473c02eb44d9e0-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/94473c02eb44d9e0-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · ½v squishes v" data-tag="" hidden><figure class="anim still"><img src="../anim/2eb917d6bb8ad0d0.png" alt="½v squishes v"><video class="fwd" src="../anim/94473c02eb44d9e0-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/94473c02eb44d9e0-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="04 · −v flips v" data-tag="" hidden><figure class="anim still"><img src="../anim/9f681e71567bf8fc.png" alt="−v flips v"><video class="fwd" src="../anim/94473c02eb44d9e0-3.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/94473c02eb44d9e0-3-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<h2 id="basis-vectors"><a class="header-anchor" href="#basis-vectors">#</a> Basis vectors</h2>
+<p><span class="math inline">\hat{\imath}</span> and <span class="math inline">\hat{\jmath}</span> are vectors of length <span class="math inline">1</span> along the <span class="math inline">x</span> axis and the <span class="math inline">y</span> axis.
+Every vector is a scaled <span class="math inline">\hat{\imath}</span> plus a scaled <span class="math inline">\hat{\jmath}</span>: <span class="math inline">x\hat{\imath} + y\hat{\jmath}</span>.
+If we scale each axis by a different number, we can write this as a diagonal matrix. We will
+see diagonal matrices again at the end of this chapter.</p>
+<div class="math block">
+\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}
+= \begin{bmatrix} 3x \\ 2y \end{bmatrix}
+</div>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · î and ĵ" data-tag=""><figure class="anim still"><img src="../anim/a86b107e1e0c5e3d.png" alt="î and ĵ"></figure></div><div class="step" data-label="02 · [1, 1] = î + ĵ" data-tag="" hidden><figure class="anim still"><img src="../anim/fdc1e3da0c2d5298.png" alt="[1, 1] = î + ĵ"><video class="fwd" src="../anim/a66eea02f7bf85db-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/a66eea02f7bf85db-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · scale x by 3 and y by 2" data-tag="" hidden><figure class="anim still"><img src="../anim/8726ef492136aba9.png" alt="scale x by 3 and y by 2"><video class="fwd" src="../anim/a66eea02f7bf85db-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/a66eea02f7bf85db-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<h2 id="linear-transformations"><a class="header-anchor" href="#linear-transformations">#</a> Linear transformations</h2>
+<p>A linear transformation keeps grid lines straight, parallel and evenly spaced. It also keeps the
+origin in the same place.</p>
+<figure class="anim still"><img src="../anim/4fa629a5de8ddee5.png" alt="LinearVsNot" loading="lazy"></figure>
+<p>To know what a linear transformation does, we only need to know where <span class="math inline">\hat{\imath}</span> and
+<span class="math inline">\hat{\jmath}</span> land. Any other vector uses the same combination of the new <span class="math inline">\hat{\imath}</span> and the
+new <span class="math inline">\hat{\jmath}</span> as it used before:</p>
+<div class="math block">
+\vec{v} = -1\hat{\imath} + 2\hat{\jmath}
+\;\;\longrightarrow\;\;
+-1 \begin{bmatrix} 1 \\ -2 \end{bmatrix} + 2 \begin{bmatrix} 3 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 5 \\ 2 \end{bmatrix}
+</div>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · v = −1î + 2ĵ" data-tag=""><figure class="anim still"><img src="../anim/817dde368abfcceb.png" alt="v = −1î + 2ĵ"></figure></div><div class="step" data-label="02 · î lands on [1, −2] and ĵ lands on [3, 0]" data-tag="" hidden><figure class="anim still"><img src="../anim/6021d467ae0b19aa.png" alt="î lands on [1, −2] and ĵ lands on [3, 0]"><video class="fwd" src="../anim/7e98d0be02efe7f8-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/7e98d0be02efe7f8-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · v lands on −1 new î + 2 new ĵ" data-tag="" hidden><figure class="anim still"><img src="../anim/24a87ed95b150b3b.png" alt="v lands on −1 new î + 2 new ĵ"><video class="fwd" src="../anim/7e98d0be02efe7f8-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/7e98d0be02efe7f8-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="04 · the same thing as a matrix" data-tag="" hidden><figure class="anim still"><img src="../anim/79871a06a0f018a5.png" alt="the same thing as a matrix"><video class="fwd" src="../anim/7e98d0be02efe7f8-3.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/7e98d0be02efe7f8-3-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<p>So the columns of a matrix tell us where <span class="math inline">\hat{\imath}</span> and <span class="math inline">\hat{\jmath}</span> land:</p>
+<div class="math block">
+\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}
+= x \begin{bmatrix} a \\ c \end{bmatrix} + y \begin{bmatrix} b \\ d \end{bmatrix}
+= \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}
+\qquad
+\begin{bmatrix} 3 &amp; 2 \\ -2 &amp; 1 \end{bmatrix} \begin{bmatrix} 5 \\ 7 \end{bmatrix}
+= \begin{bmatrix} 29 \\ -3 \end{bmatrix}
+</div>
+<h2 id="chaining-transformations"><a class="header-anchor" href="#chaining-transformations">#</a> Chaining transformations</h2>
+<p>When we apply one transformation after another, we read the matrices from right to left, like <span class="math inline">f(g(x))</span>:</p>
+<div class="math block">
+\underbrace{\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}}_{\text{shear}}
+\underbrace{\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}}_{\text{rotation}}
+= \underbrace{\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}}_{\text{composition}}
+</div>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · î and ĵ" data-tag=""><figure class="anim still"><img src="../anim/aa39ab69061b086d.png" alt="î and ĵ"></figure></div><div class="step" data-label="02 · rotate" data-tag="" hidden><figure class="anim still"><img src="../anim/198d7f329b9ace05.png" alt="rotate"><video class="fwd" src="../anim/0bc04caf357c3523-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/0bc04caf357c3523-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · then shear" data-tag="" hidden><figure class="anim still"><img src="../anim/cf71b918d74bec17.png" alt="then shear"><video class="fwd" src="../anim/0bc04caf357c3523-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/0bc04caf357c3523-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="04 · one matrix for both" data-tag="" hidden><figure class="anim still"><img src="../anim/a93aa3a7eed194c0.png" alt="one matrix for both"><video class="fwd" src="../anim/0bc04caf357c3523-3.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/0bc04caf357c3523-3-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<p>The first column of the product shows where <span class="math inline">\hat{\imath}</span> ends up. After the right matrix,
+<span class="math inline">\hat{\imath}</span> is at <span class="math inline">\begin{bmatrix} e \\ g \end{bmatrix}</span>. Then we apply the left matrix to it. The
+second column does the same for <span class="math inline">\hat{\jmath}</span>.</p>
+<div class="math block">
+\overbrace{\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}}^{\text{second}}
+\quad
+\overbrace{\begin{bmatrix} e &amp; f \\ g &amp; h \end{bmatrix}}^{\text{first}}
+= \begin{bmatrix} ae + bg &amp; af + bh \\ ce + dg &amp; cf + dh \end{bmatrix}
+</div>
+<p>The order of the matrices matters:</p>
+<figure class="anim still"><img src="../anim/d709948618a1f6a5.png" alt="OrderMatters" loading="lazy"></figure>
+<p>So in general <span class="math inline">AB \neq BA</span>. But <span class="math inline">(AB)C = A(BC)</span> is always true, because both sides apply <span class="math inline">C</span>
+first, then <span class="math inline">B</span>, then <span class="math inline">A</span>.</p>
+<p>The <strong>column space</strong> of a matrix is the span of its columns. It is the set of all the outputs
+that the transformation can produce.</p>
+<h2 id="dot-product"><a class="header-anchor" href="#dot-product">#</a> Dot product</h2>
+<p>The dot product takes two vectors of the same size. We multiply the matching entries and add
+the results:</p>
+<div class="math block">
+\begin{bmatrix} 6 \\ 2 \\ 8 \\ 3 \end{bmatrix} \cdot \begin{bmatrix} 1 \\ 8 \\ 5 \\ 3 \end{bmatrix}
+= 6 + 16 + 40 + 9 = 71
+</div>
+<p>In a picture, we project <span class="math inline">\vec{w}</span> onto the line through <span class="math inline">\vec{v}</span>. The dot product is the length
+of this projection times the length of <span class="math inline">\vec{v}</span>.</p>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · v and w" data-tag=""><figure class="anim still"><img src="../anim/fee669a5da4824b0.png" alt="v and w"></figure></div><div class="step" data-label="02 · project w onto v" data-tag="" hidden><figure class="anim still"><img src="../anim/d4c765f7f8c2fbb3.png" alt="project w onto v"><video class="fwd" src="../anim/9a914443fed28baf-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/9a914443fed28baf-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · v · w = projection length × length of v" data-tag="" hidden><figure class="anim still"><img src="../anim/a9be5df4e4417d28.png" alt="v · w = projection length × length of v"><video class="fwd" src="../anim/9a914443fed28baf-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/9a914443fed28baf-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<p>When two vectors point in a similar direction, the dot product is positive. When they are
+perpendicular, it is <span class="math inline">0</span>. When they point in opposite directions, it is negative. The order does
+not matter: <span class="math inline">\vec{v} \cdot \vec{w} = \vec{w} \cdot \vec{v}</span>.</p>
+<figure class="anim still"><img src="../anim/53aeea743457513b.png" alt="DotSigns" loading="lazy"></figure>
+<p>Why does this work? Projecting onto a line is a linear transformation, because evenly spaced
+points stay evenly spaced. A linear transformation from 2D to a line is a <span class="math inline">1 \times 2</span> matrix, and
+<span class="math inline">\begin{bmatrix} a &amp; b \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = ax + by</span>, which is the dot product.</p>
+<h2 id="change-of-basis"><a class="header-anchor" href="#change-of-basis">#</a> Change of basis</h2>
+<p>Again, we read from right to left:</p>
+<div class="math block">
+A^{-1} M A \vec{v}
+= \underbrace{\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}^{-1}}_{\substack{\text{ours} \\ \to \text{hers}}}
+\;\underbrace{\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}}_{\substack{\text{rotate} \\ \text{(in ours)}}}
+\;\underbrace{\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}}_{\substack{\text{hers} \\ \to \text{ours}}}
+\;\underbrace{\begin{bmatrix} -1 \\ 2 \end{bmatrix}}_{\substack{\text{her} \\ \text{vector}}}
+= \begin{bmatrix} -5/3 \\ -7/3 \end{bmatrix}
+</div>
+<ul>
+<li>The columns of <span class="math inline">A</span> are her basis vectors, written in our coordinates. <span class="math inline">A</span> changes a vector from
+her coordinates to ours.</li>
+<li><span class="math inline">A^{-1}</span> changes a vector from our coordinates back to hers.</li>
+<li><span class="math inline">A^{-1}MA = \tfrac{1}{3}\begin{bmatrix} 1 &amp; -2 \\ 5 &amp; -1 \end{bmatrix}</span> is the same rotation <span class="math inline">M</span>,
+written in her coordinates.</li>
+</ul>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · her basis vectors b₁ and b₂" data-tag=""><figure class="anim still"><img src="../anim/a5654c8d708d36a2.png" alt="her basis vectors b₁ and b₂"></figure></div><div class="step" data-label="02 · A changes her coordinates to ours" data-tag="" hidden><figure class="anim still"><img src="../anim/f42cbb78732644c2.png" alt="A changes her coordinates to ours"><video class="fwd" src="../anim/823b00817d0772f2-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/823b00817d0772f2-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="03 · M rotates in our coordinates" data-tag="" hidden><figure class="anim still"><img src="../anim/065418a4c9fc60b0.png" alt="M rotates in our coordinates"><video class="fwd" src="../anim/823b00817d0772f2-2.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/823b00817d0772f2-2-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div><div class="step" data-label="04 · A⁻¹ changes back to her coordinates" data-tag="" hidden><figure class="anim still"><img src="../anim/a368a2663fe312b5.png" alt="A⁻¹ changes back to her coordinates"><video class="fwd" src="../anim/823b00817d0772f2-3.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/823b00817d0772f2-3-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<aside class="callout aside"><div class="callout-title">Do people compute inverses by hand?</div>
+<p>Usually only for <span class="math inline">2 \times 2</span> matrices:
+<span class="math inline">\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}^{-1} = \tfrac{1}{ad - bc}\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}</span>.
+For an <span class="math inline">n \times n</span> matrix it takes about <span class="math inline">n^3</span> operations, so computers do it. Numerical code
+usually solves <span class="math inline">A\vec{y} = \vec{x}</span> instead of computing <span class="math inline">A^{-1}</span>.</p>
+</aside>
+<h2 id="eigenvectors"><a class="header-anchor" href="#eigenvectors">#</a> Eigenvectors</h2>
+<p>Some vectors stay on their own line after a transformation. The transformation only stretches
+or squishes them. These vectors are eigenvectors, and the stretch factor <span class="math inline">\lambda</span> is the
+eigenvalue:</p>
+<div class="math block">
+A\vec{v} = \lambda\vec{v}
+</div>
+<div class="steps manim-steps"><div class="steps-head"><button class="steps-prev" type="button" aria-label="previous step">◀</button><span class="steps-label"></span><span class="steps-count"></span><button class="steps-next" type="button" aria-label="next step">▶</button></div><div class="step" data-label="01 · three vectors and their lines" data-tag=""><figure class="anim still"><img src="../anim/56c9c3c264487703.png" alt="three vectors and their lines"></figure></div><div class="step" data-label="02 · after applying A" data-tag="" hidden><figure class="anim still"><img src="../anim/e61666668afe7fc2.png" alt="after applying A"><video class="fwd" src="../anim/2a11ada3089671fc-1.mp4" muted playsinline preload="auto" hidden></video><video class="rev" src="../anim/2a11ada3089671fc-1-rev.mp4" muted playsinline preload="auto" hidden></video></figure></div></div>
+<div class="math block">
+A\vec{v} = (\lambda I)\vec{v}
+\;\;\Rightarrow\;\;
+(A - \lambda I)\vec{v} = 0
+\;\;\Rightarrow\;\;
+\det(A - \lambda I) = 0
+</div>
+<p>A nonzero vector can only go to <span class="math inline">0</span> if <span class="math inline">A - \lambda I</span> squishes space into a lower dimension. This
+happens exactly when its determinant is <span class="math inline">0</span>. The matrix in the picture is
+<span class="math inline">A = \begin{bmatrix} 3 &amp; 1 \\ 0 &amp; 2 \end{bmatrix}</span>:</p>
+<div class="math block">
+\det(A - \lambda I)
+= \det \begin{bmatrix} 3 - \lambda &amp; 1 \\ 0 &amp; 2 - \lambda \end{bmatrix}
+= (3 - \lambda)(2 - \lambda) - 1 \cdot 0
+= 0
+</div>
+<p>So <span class="math inline">\lambda = 3</span> and <span class="math inline">\lambda = 2</span>.</p>
+<p>A diagonal matrix only scales each basis vector. This makes it easy to multiply it by itself
+many times:</p>
+<div class="math block">
+\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}^{1000}
+= \begin{bmatrix} 3^{1000} &amp; 0 \\ 0 &amp; 2^{1000} \end{bmatrix}
+</div>
+<p>If we use the eigenvectors as our basis, the matrix becomes diagonal: <span class="math inline">A = PDP^{-1}</span>. So
+<span class="math inline">A^{1000} = PD^{1000}P^{-1}</span>.</p>
+</article>
+</main>
+<nav class="pager"><span></span><span></span></nav>
+<script>
+(() => { let v; const id = setInterval(async () => {   // live reload while the dev server runs
+  try { const r = await fetch('../__build', {cache: 'no-store'});
+        if (!r.ok) return clearInterval(id);           // a static copy (deploy.py) has no __build
+        const t = await r.text();
+        if (v && t !== v) location.reload(); v = t; } catch {} }, 700); })();
+</script>
+</body>
+</html>
